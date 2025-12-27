@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA Art Space - Artworks</title>
+  <link rel="stylesheet" href="ArtGalleryUpdated.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-main">
+      <div class="header-left">
+        <img src="logo.jpeg" width="200" height="100" alt="AURA Art Space Logo">
+        <a id="logo" href="index.html">AURA Art Space</a>
+      </div>
+
+      <div class="header-center">
+        <input id="searchInput" class="search-input" placeholder="🔍 Search artworks">
+        <button id="searchBtn" class="search-btn">Search</button>
+      </div>
+
+      <nav class="header-right">
+        <a class="navbar" href="index.html">Home</a>
+        <a class="navbar" href="products.html">Artworks</a>
+        <a class="navbar" href="index.html#contact">Contact</a>
+        <a class="navbar cart-link" href="products.html">
+          Cart <span id="cartCount" class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+
+    <nav class="category-nav">
+      <button class="filter-btn" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="abstract">Abstract</button>
+      <button class="filter-btn" data-filter="landscape">Landscape</button>
+      <button class="filter-btn" data-filter="minimal">Minimal</button>
+    </nav>
+  </header>
+
+  <section class="products-header">
+    <div class="section-header">
+      <h2>All Artworks</h2>
+      <span class="products-subtitle">Carefully curated pieces for your home and workspace</span>
+    </div>
+  </section>
+
+  <section class="products-grid-section">
+    <div class="card-grid small-cards" id="productList">
+      <article class="art-card small" data-category="abstract">
+        <a href="product.html?id=sunset-dreams">
+          <img src="./Img1.jpg" alt="Sunset Dreams" data-large="./Img1.jpg">
+        </a>
+        <div class="art-card-body">
+          <h3>Sunset Dreams</h3>
+          <p>Oil on canvas • 40 × 60 cm</p>
+          <span class="price-tag">₹18,000</span>
+          <button class="primary-btn add-to-cart" data-id="sunset-dreams" data-name="Sunset Dreams" data-price="18000">
+            Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="art-card small" data-category="abstract">
+        <a href="product.html?id=monsoon-mood">
+          <img src="./Img1.jpg" alt="Monsoon Mood" data-large="./Img1.jpg">
+        </a>
+        <div class="art-card-body">
+          <h3>Monsoon Mood</h3>
+          <p>Mixed media • 50 × 70 cm</p>
+          <span class="price-tag">₹26,000</span>
+          <button class="primary-btn add-to-cart" data-id="monsoon-mood" data-name="Monsoon Mood" data-price="26000">
+            Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="art-card small" data-category="landscape">
+        <a href="product.html?id=city-lights">
+          <img src="./Img2.jpg" alt="City Lights" data-large="./Img2.jpg">
+        </a>
+        <div class="art-card-body">
+          <h3>City Lights</h3>
+          <p>Acrylic on canvas • 30 × 40 cm</p>
+          <span class="price-tag">₹22,500</span>
+          <button class="primary-btn add-to-cart" data-id="city-lights" data-name="City Lights" data-price="22500">
+            Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="art-card small" data-category="landscape">
+        <a href="product.html?id=golden-fields">
+          <img src="./Img3.jpg" alt="Golden Fields" data-large="./Img3.jpg">
+        </a>
+        <div class="art-card-body">
+          <h3>Golden Fields</h3>
+          <p>Watercolor • 25 × 35 cm</p>
+          <span class="price-tag">₹12,000</span>
+          <button class="primary-btn add-to-cart" data-id="golden-fields" data-name="Golden Fields" data-price="12000">
+            Add to Cart
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cart-summary-section">
+    <div class="cart-summary">
+      <h3>Your Cart</h3>
+      <div id="cartItems"></div>
+      <p id="cartTotalLabel">Total: ₹0</p>
+      <button class="primary-btn" id="checkoutBtn">Checkout</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-bottom" style="border-top:none;">
+      <span>&copy; 2025 AURA Art Space. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div id="imageModal" class="image-modal" style="display:none;">
+    <div class="image-modal-backdrop"></div>
+    <div class="image-modal-content">
+      <span class="image-modal-close">&times;</span>
+      <img id="modalImage" src="" alt="Artwork preview">
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

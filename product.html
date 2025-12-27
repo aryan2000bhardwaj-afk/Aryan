@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA Art Space - Artwork</title>
+  <link rel="stylesheet" href="ArtGalleryUpdated.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-main">
+      <div class="header-left">
+        <img src="logo.jpeg" width="200" height="100" alt="AURA Art Space Logo">
+        <a id="logo" href="index.html">AURA Art Space</a>
+      </div>
+
+      <div class="header-center">
+        <input id="searchInput" class="search-input" placeholder="🔍 Search artworks">
+        <button id="searchBtn" class="search-btn">Search</button>
+      </div>
+
+      <nav class="header-right">
+        <a class="navbar" href="index.html">Home</a>
+        <a class="navbar" href="products.html">Artworks</a>
+        <a class="navbar" href="index.html#contact">Contact</a>
+        <a class="navbar cart-link" href="products.html">
+          Cart <span id="cartCount" class="cart-count">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="product-detail-section">
+    <div class="product-detail">
+      <div class="product-image-wrapper">
+        <img id="detailImage" src="./Img1.jpg" alt="Artwork" data-large="./Img1.jpg">
+      </div>
+      <div class="product-info">
+        <h1 id="detailTitle">Artwork Title</h1>
+        <p id="detailMeta">Medium • Size</p>
+        <p id="detailPrice" class="detail-price">₹0</p>
+
+        <p id="detailDescription">
+          A beautiful piece of art. Replace this description from JS based on the artwork selected.
+        </p>
+
+        <button
+          class="primary-btn"
+          id="detailAddToCart"
+          data-id=""
+          data-name=""
+          data-price=""
+        >
+          Add to Cart
+        </button>
+
+        <p class="detail-note">
+          Ships in 5–7 business days. Framing options available on request.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="related-section">
+    <div class="section-header">
+      <h2>More like this</h2>
+    </div>
+    <div class="card-grid small-cards">
+      <article class="art-card small">
+        <a href="product.html?id=sunset-dreams">
+          <img src="./Img1.jpg" alt="Sunset Dreams" data-large="./Img1.jpg">
+        </a>
+        <div class="art-card-body">
+          <h3>Sunset Dreams</h3>
+          <span class="price-tag">₹18,000</span>
+        </div>
+      </article>
+
+      <article class="art-card small">
+        <a href="product.html?id=city-lights">
+          <img src="./Img2.jpg" alt="City Lights" data-large="./Img2.jpg">
+        </a>
+        <div class="art-card-body">
+          <h3>City Lights</h3>
+          <span class="price-tag">₹22,500</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-bottom" style="border-top:none;">
+      <span>&copy; 2025 AURA Art Space. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div id="imageModal" class="image-modal" style="display:none;">
+    <div class="image-modal-backdrop"></div>
+    <div class="image-modal-content">
+      <span class="image-modal-close">&times;</span>
+      <img id="modalImage" src="" alt="Artwork preview">
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    const PRODUCTS = {
+      "sunset-dreams": {
+        title: "Sunset Dreams",
+        price: 18000,
+        meta: "Oil on canvas • 40 × 60 cm",
+        description: "Warm, glowing hues capturing the calm of a fading day.",
+        img: "./Img1.jpg"
+      },
+      "monsoon-mood": {
+        title: "Monsoon Mood",
+        price: 26000,
+        meta: "Mixed media • 50 × 70 cm",
+        description: "Expressive strokes that bring the monsoon to life indoors.",
+        img: "./Img1.jpg"
+      },
+      "city-lights": {
+        title: "City Lights",
+        price: 22500,
+        meta: "Acrylic on canvas • 30 × 40 cm",
+        description: "Urban energy captured through vibrant night-time lights.",
+        img: "./Img2.jpg"
+      },
+      "golden-fields": {
+        title: "Golden Fields",
+        price: 12000,
+        meta: "Watercolor • 25 × 35 cm",
+        description: "Soft golden tones that bring countryside calm to your home.",
+        img: "./Img3.jpg"
+      }
+    };
+
+    function getQueryId() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("id") || "sunset-dreams";
+    }
+
+    function loadProduct() {
+      const id = getQueryId();
+      const p = PRODUCTS[id] || PRODUCTS["sunset-dreams"];
+
+      document.getElementById("detailTitle").textContent = p.title;
+      document.getElementById("detailMeta").textContent = p.meta;
+      document.getElementById("detailPrice").textContent = "₹" + p.price.toLocaleString();
+      document.getElementById("detailDescription").textContent = p.description;
+
+      const img = document.getElementById("detailImage");
+      img.src = p.img;
+      img.setAttribute("data-large", p.img);
+
+      const btn = document.getElementById("detailAddToCart");
+      btn.setAttribute("data-id", id);
+      btn.setAttribute("data-name", p.title);
+      btn.setAttribute("data-price", p.price);
+    }
+
+    document.addEventListener("DOMContentLoaded", loadProduct);
+  </script>
+</body>
+</html>
